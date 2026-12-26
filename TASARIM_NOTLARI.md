@@ -14,7 +14,7 @@ Tek sınıf düzeyi **7. sınıf**. Üç mahalle, Türkiye Yüzyılı Maarif Mod
 
 ## Soru havuzu
 
-Toplam **225 özgün soru** vardır: her öğrenme çıktısı için 75, her konu-zorluk birleşimi için 25 soru. Her soruda dört seçenek bulunur. Sorular her turda havuzdan tekrarsız, rastgele seçilir; alt havuz bitince yeni turda yeniden seçilebilir. Sorular kopyalanmış kaynak sorular değildir; senaryoları ve sayıları yeniden yazılmıştır.
+Toplam **279 özgün soru** vardır: her öğrenme çıktısı için 93, her konu-zorluk birleşimi için 31 soru. Her soruda dört seçenek bulunur. Sorular her turda havuzdan tekrarsız, rastgele seçilir; alt havuz bitince yeni turda yeniden seçilebilir. Sorular kopyalanmış kaynak sorular değildir; senaryoları ve sayıları yeniden yazılmıştır.
 
 ## Puan ve hamle kuralı
 
@@ -35,3 +35,5 @@ Oyun ilerlemesi `bizim-koyun-muhtari.v3` anahtarına otomatik kaydedilir. Eski `
 MEB programı öğrenme çıktılarının kodu ve sırasını belirledi. EBA materyalleri, birim fiyat, oran tablosu, orantılılık ve yüzde senaryolarının kapsamını gözden geçirmek için kullanıldı. İçerik görselleri bu projeye özgü piksel çizimleridir; dışarıdan lisanslı görsel eklenmedi. Arka plan sesi projede mevcut WAV dosyasından kullanılır.
 
 Öğrenme defterinde yanıt ve çözüm açılır. Tekrar filtresi ipucu kullanılan, yanlış biten veya yanlış yanıttan sonra bırakılan soruları gösterir. Eski kayıtlarda yalnızca daha önce saklanan yanıt gösterilir.
+
+Her konu ve zorluk grubunda soru türleri dengeli sırayla seçilir. Aynı soru, 31 soruluk alt havuz tükenene kadar yeniden seçilmez. Sayısal varyantlar toplam soru sayısına dahildir.
