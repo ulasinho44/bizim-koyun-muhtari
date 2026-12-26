@@ -32,7 +32,7 @@ Oyun ilerlemesi `bizim-koyun-muhtari.v3` anahtarına otomatik kaydedilir. Eski `
 - [MEB ortaokul matematik dersi programı](https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi)
 - [EBA Matematik kaynak portalı](https://matematik.eba.gov.tr/)
 
-MEB programı öğrenme çıktılarının kodu ve sırasını belirledi. EBA materyalleri, birim fiyat, oran tablosu, orantılılık ve yüzde senaryolarının kapsamını gözden geçirmek için kullanıldı. İçerik görselleri bu projeye özgü piksel çizimleridir; dışarıdan lisanslı görsel eklenmedi. Arka plan sesi projede mevcut WAV dosyasından kullanılır.
+MEB programı öğrenme çıktılarının kodu ve sırasını belirledi. EBA materyalleri, birim fiyat, oran tablosu, orantılılık ve yüzde senaryolarının kapsamını gözden geçirmek için kullanıldı. İçerik görselleri bu projeye özgü piksel çizimleridir; dışarıdan lisanslı görsel eklenmedi. Arka plan müziği kullanıcının sağladığı Oğuz Yılmaz – Muhtar Emmi kaydıdır.
 
 Öğrenme defterinde yanıt ve çözüm açılır. Tekrar filtresi ipucu kullanılan, yanlış biten veya yanlış yanıttan sonra bırakılan soruları gösterir. Eski kayıtlarda yalnızca daha önce saklanan yanıt gösterilir.
 
