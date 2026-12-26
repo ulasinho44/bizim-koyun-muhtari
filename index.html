@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c62837">
-<title>Bizim Köyün Muhtarı</title><link rel="stylesheet" href="styles.css">
+<title>Bizim Köyün Muhtarı</title><link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body><div class="app">
 <header class="top"><a class="brand" href="#menu" aria-label="Ana menü"><span class="sigma">Σ</span><span>BİZİM KÖYÜN MUHTARI<small>MATEMATİK KAMPANYASI · 7. SINIF</small></span></a><nav class="nav"><button data-screen="menu">Ana Menü</button><button data-screen="map">Harita</button><button data-screen="book">Defter</button><button id="medals">🏆 <span id="trophyCount">0</span></button><button id="settings">⚙ Ayarlar</button><button id="musicBtn">♫ Müzik</button><button id="reset" class="danger">Oyunu Sıfırla</button></nav></header>
@@ -15,6 +15,6 @@
 <div class="overlay hidden" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><article class="modal"><div class="screen-head"><div><div class="label" id="quizTag"></div><h2 id="quizTitle">Soruyu çöz</h2></div><button id="cancelQuiz">Vazgeç</button></div><div id="quizBody"></div></article></div>
 <div class="overlay hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><article class="modal"><div class="screen-head"><div><div class="label">TERCİHLER</div><h2 id="settingsTitle">Ayarlar</h2></div><button id="closeSettings">Kapat ✕</button></div><div class="settings-grid"><label class="setting-row">Müzik sesi <input id="settingsVolume" type="range" min="0" max="100" value="28"><output id="volumeValue">28%</output></label><label class="setting-row">Büyük yazılar <input id="largeText" type="checkbox"></label><label class="setting-row">Hareketleri azalt <input id="reduceMotion" type="checkbox"></label><div class="setting-row"><span>İlerleme otomatik kaydedilir.</span><button id="resetFromSettings" class="danger">Oyunu Sıfırla</button></div></div></article></div>
 <div class="overlay hidden" id="dynamicOverlay"></div><audio id="bgMusic" src="assets/kasaba-dalga.wav" preload="none" loop></audio><div class="toast hidden" id="toast"></div>
-<script src="questions.js"></script><script src="game.js"></script>
+<script src="questions.js"></script><script src="game.js?v=4"></script>
 </body></html>
 
