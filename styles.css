@@ -3,3 +3,5 @@
 @keyframes candidate-idle{from{transform:translateY(0)}to{transform:translateY(-5px)}}.duel-player,.duel-rival{animation:candidate-idle 2.1s ease-in-out infinite alternate}
 @keyframes candidate-idle-flipped{from{transform:translateY(0) scaleX(-1)}to{transform:translateY(-5px) scaleX(-1)}}.duel-player.face-right,.duel-rival{animation-name:candidate-idle-flipped}.taunt:empty{display:none}
 
+.book-entry{background:white;border:1px solid var(--line);border-radius:8px;padding:12px 16px}.book-entry summary{line-height:1.5}.book-entry small{display:block;color:var(--red);margin-bottom:4px}.book-entry p{margin:10px 0 0}.review-filter{display:block;margin-bottom:12px}.review-filter input{accent-color:var(--red)}.reduce-motion .duel-rival,.reduce-motion .duel-player.face-right{transform:scaleX(-1)}
+@media print{.app,#toast,.certificate button{display:none!important}#dynamicOverlay{position:static;background:white}.modal{max-height:none;overflow:visible;box-shadow:none;width:100%}}
