@@ -14,7 +14,7 @@ Tek sınıf düzeyi **7. sınıf**. Üç mahalle, Türkiye Yüzyılı Maarif Mod
 
 ## Soru havuzu
 
-Toplam **279 özgün soru** vardır: her öğrenme çıktısı için 93, her konu-zorluk birleşimi için 31 soru. Her soruda dört seçenek bulunur. Sorular her turda havuzdan tekrarsız, rastgele seçilir; alt havuz bitince yeni turda yeniden seçilebilir. Sorular kopyalanmış kaynak sorular değildir; senaryoları ve sayıları yeniden yazılmıştır.
+Toplam **306 soru** vardır: oran konusunda 113, orantılılıkta 82 ve yüzde konusunda 111 soru. Her soruda dört seçenek bulunur. Sorular her turda havuzdan tekrarsız, rastgele seçilir; alt havuz bitince yeni turda yeniden seçilebilir. Sorular kopyalanmış kaynak sorular değildir; senaryoları ve sayıları yeniden yazılmıştır.
 
 ## Puan ve hamle kuralı
 
@@ -36,4 +36,6 @@ MEB programı öğrenme çıktılarının kodu ve sırasını belirledi. EBA mat
 
 Öğrenme defterinde yanıt ve çözüm açılır. Tekrar filtresi ipucu kullanılan, yanlış biten veya yanlış yanıttan sonra bırakılan soruları gösterir. Eski kayıtlarda yalnızca daha önce saklanan yanıt gösterilir.
 
-Her konu ve zorluk grubunda soru türleri dengeli sırayla seçilir. Aynı soru, 31 soruluk alt havuz tükenene kadar yeniden seçilmez. Sayısal varyantlar toplam soru sayısına dahildir.
+Her konu ve zorluk grubunda soru türleri dengeli sırayla seçilir. Her gruptaki 16–18 kalıp birer kez kullanıldıktan sonra yeni tur açılır. Tek örnekli kalıplar sonraki turda tekrar edebilir. Sayısal varyantlar toplam soru sayısına dahildir.
+
+74 ayrı senaryo ve 9 belge okuma sorusu eklendi. Seçici, yeterli alternatif kaldığı sürece son beş sorunun türlerini bekletir. Belge sorularının verileri öğrenme defterinde çözümle birlikte saklanır.

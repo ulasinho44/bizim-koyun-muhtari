@@ -243,7 +243,196 @@
     add(topic, level, prompt, answer, [answer, b, c, d], hint, solution);
     bank[topic][level][bank[topic][level].length-1].family = 'meydan';
   }
+  for (const [topic, levels] of Object.entries(window.VillageCases)) {
+    for (const [level, cases] of Object.entries(levels)) {
+      for (const [prompt, answer, b, c, d, hint, solution] of cases) {
+        add(topic, level, prompt, answer, [answer, b, c, d], hint, solution);
+        const question = bank[topic][level].at(-1);
+        question.family = 'senaryo-' + question.id;
+      }
+    }
+  }
+  for (const [topic, level, title, rows, prompt, choices, hint, solution] of window.VillageExhibits) {
+    add(topic, level, prompt, choices[0], choices, hint, solution);
+    const question = bank[topic][level].at(-1);
+    question.family = 'belge';
+    question.exhibit = {title, rows};
+  }
+
+  const flagProblems = [
+  [
+    "ratio",
+    "easy",
+    [
+      4,
+      6
+    ],
+    "Kırmızı bayrak sayısının mavi bayrak sayısına oranı en sade biçimde nedir?",
+    [
+      "2:3",
+      "3:2",
+      "2:5",
+      "4:5"
+    ],
+    "Aynı büyüklükteki grupları eşleştir.",
+    "4:6 oranının iki terimini 2 ile sadeleştirince 2:3 elde edilir."
+  ],
+  [
+    "ratio",
+    "medium",
+    [
+      3,
+      5
+    ],
+    "Her bayrak 4 haneyi temsil ediyor. Mavi listedeki hane sayısı kırmızıdan kaç fazladır?",
+    [
+      "8",
+      "2",
+      "12",
+      "20"
+    ],
+    "Simgeler arasındaki farkı gerçek sayıya dönüştür.",
+    "İki bayraklık fark 2 × 4 = 8 hanedir."
+  ],
+  [
+    "ratio",
+    "hard",
+    [
+      4,
+      8
+    ],
+    "Bayrakların renk oranını 1:1 yapmak için kaç mavi bayrağı kırmızıya çevirmelisin?",
+    [
+      "2",
+      "4",
+      "6",
+      "1"
+    ],
+    "Her değişimde iki renk de etkilenir.",
+    "12 bayrağın altışarı aynı renkte olmalı. İki mavi kırmızıya dönüşür."
+  ],
+  [
+    "proportionality",
+    "easy",
+    [
+      2,
+      6
+    ],
+    "İlk gün kırmızı, ikinci gün mavi bayraklar asıldı. Çalışma süresi iki katına çıktı. Bayrak sayısı süreyle doğru orantılı mı?",
+    [
+      "Hayır, sayı üç katına çıktı.",
+      "Evet, ikisi de arttı.",
+      "Evet, sayı iki katına çıktı.",
+      "Hayır, sayı azaldı."
+    ],
+    "Her iki değişimin katsayısını incele.",
+    "Süre 2 katına, sayı ise 6 ÷ 2 = 3 katına çıktı."
+  ],
+  [
+    "proportionality",
+    "medium",
+    [
+      3,
+      8
+    ],
+    "İlk ekip 1 saatte kırmızıları, ikinci ekip 3 saatte mavileri astı. İkinci ekip aynı saatlik hıza ulaşmak için bu sürede kaç bayrak daha asmalıydı?",
+    [
+      "1",
+      "3",
+      "5",
+      "9"
+    ],
+    "İlk ekibin aynı sürede asacağı miktarı düşün.",
+    "3 saatte 9 bayrak beklenir. 8 asıldığı için 1 eksik."
+  ],
+  [
+    "proportionality",
+    "hard",
+    [
+      5,
+      9
+    ],
+    "Kırmızı ekip 2, mavi ekip 4 saat çalıştı. Her ekipte bir bayrak önceden asılıydı. Yalnızca yeni asılan bayrakların sayısı süreyle doğru orantılı mı?",
+    [
+      "Evet, ikisi de saatte 2 bayrak astı.",
+      "Hayır, 9 sayısı 5’in iki katı değil.",
+      "Evet, ikisi de saatte 4 bayrak astı.",
+      "Hayır, ekiplerin süreleri farklı."
+    ],
+    "Başlangıçtaki bayrağı hangi sayıya dahil edeceğini düşün.",
+    "Yeni bayraklar 4 ve 8. Süreler 2 ve 4 saat. Her ikisinde de saatte 2 bayrak asıldı."
+  ],
+  [
+    "percent",
+    "easy",
+    [
+      4,
+      6
+    ],
+    "Bayrakların yüzde kaçı mavidir?",
+    [
+      "%60",
+      "%40",
+      "%6",
+      "%66"
+    ],
+    "Önce bütünü belirle.",
+    "10 bayrağın 6 tanesi mavi. 6/10 = %60."
+  ],
+  [
+    "percent",
+    "medium",
+    [
+      3,
+      9
+    ],
+    "Toplam bayrak sayısı değişmeden kırmızıların payını %50 yapmak için kaç mavi bayrağın rengi değişmeli?",
+    [
+      "3",
+      "6",
+      "4",
+      "2"
+    ],
+    "Hedef payı bayrak sayısına çevir.",
+    "12 bayrağın yarısı 6 eder. 3 kırmızı daha gerekir."
+  ],
+  [
+    "percent",
+    "hard",
+    [
+      4,
+      6
+    ],
+    "Yalnızca kırmızı bayrak ekleyerek mavilerin payını %40 yapmak istiyorsun. Kaç bayrak eklemelisin?",
+    [
+      "5",
+      "2",
+      "4",
+      "6"
+    ],
+    "Sayısı sabit kalan renk yeni toplamın hangi payı olacak?",
+    "6 mavi yeni toplamın %40’ıdır. Toplam 15 olmalı. 15 − 10 = 5 bayrak eklenir."
+  ]
+];
+  for (const [topic, level, flags, prompt, choices, hint, solution] of flagProblems) {
+    add(topic, level, prompt, choices[0], choices, hint, solution);
+    const question = bank[topic][level].at(-1);
+    question.family = 'bayrak';
+    question.flags = flags;
+  }
+  // Aynı soru kalıbının cevabı da aynıysa yalnızca bir örneğini tut.
+  for (const levels of Object.values(bank)) {
+    for (const [level, questions] of Object.entries(levels)) {
+      const seen = new Set();
+      levels[level] = questions.filter(question => {
+        const key = question.family + '/' + question.answer;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+  }
   const names = { ratio: "Oran", proportionality: "Orantılı durumları yorumlama", percent: "Yüzde" };
   const codes = { ratio: "MAT.7.1.5", proportionality: "MAT.7.1.6", percent: "MAT.7.1.7" };
-  window.QuestionBank = { byTopic: bank, names: names, codes: codes, count: Object.values(bank).reduce(function (sum, levels) { return sum + Object.values(levels).reduce(function (n, arr) { return n + arr.length; }, 0); }, 0), perTopic: 93, perDifficulty: 31 };
+  window.QuestionBank = { byTopic: bank, names: names, codes: codes, count: Object.values(bank).reduce(function (sum, levels) { return sum + Object.values(levels).reduce(function (n, arr) { return n + arr.length; }, 0); }, 0) };
 })();

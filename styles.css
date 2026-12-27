@@ -38,3 +38,13 @@
 
 #posterCandidate[src$="male.png"]:not([src$="female.png"]){transform:scaleX(-1)}
 @media(max-width:480px){.poster-type h1{max-width:55%;font-size:clamp(32px,9vw,42px);line-height:.95}.poster-type{padding-left:16px}#posterCandidate{right:0;width:40%;height:82%}}
+
+.quiz-evidence{border:1px solid #d6bfa9;border-left:4px solid #a93647;background:#fff8e9;border-radius:6px;margin:12px 0;padding:10px 14px;font-variant-numeric:tabular-nums}.quiz-evidence b{display:block;color:#832a38;margin-bottom:4px}.quiz-evidence div+div{border-top:1px dotted #d2bfaf}.quiz-evidence div{padding:3px 0}
+
+.flag-board{margin:12px 0;padding:12px 14px 4px;border:1px solid #ddc7ac;background:linear-gradient(#def0fa,#fff4d7);border-radius:10px}
+.flag-board div{display:flex;gap:2%;border-top:2px solid #55463d;padding-left:3%;height:35px}
+.flag-board i{width:8%;max-width:32px;height:25px;background:#bf2635;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.flag-board div+div i{background:#246b95;clip-path:polygon(0 0,100% 0,50% 100%)}
+.answer{display:flex;gap:10px;align-items:center}
+.answer:before{content:attr(data-letter);padding:4px 8px;background:#faede6;border-radius:6px;color:#952239;font-weight:800}
+.answer:hover:not(:disabled):before{background:#952239;color:white}
