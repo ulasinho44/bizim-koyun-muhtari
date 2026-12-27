@@ -144,8 +144,39 @@
     return '<figure class="flag-board" role="img" aria-label="'+flagLabel(flags)+'">'+rows.join('')+'</figure>';
   }
   function renderQuiz(message='',kind=''){const q=active.q,unit=active.level;$('cancelQuiz').textContent=active.resolved?'Kapat':'Vazgeç';$('quizTag').textContent=`${chapterTopic(S.round).code} · ${unit==='easy'?'KOLAY':unit==='medium'?'ORTA':'ZOR'}`;$('quizBody').innerHTML=`${flagBoard(q.flags)}<div class="quiz-evidence" ${q.exhibit ? '' : 'hidden'}>${q.exhibit ? '<b>'+esc(q.exhibit.title)+'</b>'+q.exhibit.rows.map(row=>'<div>'+esc(row)+'</div>').join('') : ''}</div><p class="question">${esc(q.prompt)}</p><div class="answer-grid">${active.choices.map((v,i)=>`<button class="answer" data-letter="${'ABCD'[i]}" data-answer="${i}" ${wrong>=2?'disabled':''}>${esc(v)}</button>`).join('')}</div><div class="quiz-actions"><button id="hintBtn" ${active.resolved||assisted||wrong>0?'disabled':''}>Yol gösteren ipucu</button><span class="muted">Yanlış cevapta 5 destek puanı rakibe geçer.</span></div>${message?`<div class="${kind}">${esc(message)}</div>`:''}`;$('quizBody').querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>answer(Number(b.dataset.answer))));$('hintBtn').addEventListener('click',()=>{assisted=true;renderQuiz('İpucu: '+q.hint,'hint')}) }
-  function answer(i){if(!active||active.resolved||wrong>=2)return;const q=active.q;if(active.choices[i]===q.answer){applyCorrect();return}wrong++;const penalty=Math.min(5,S.own);S.own-=penalty;S.rival+=penalty;if(wrong===2||S.own===0){active.resolved=true;recordQuestion('Tekrar et')}S.log.unshift(`Yanlış yanıt: ${penalty} destek puanı rakibe geçti. Hamle yapılmadı.`);save();renderGame();if(S.own===0){$('quizModal').classList.add('hidden');active=null;disqualify();return}if(wrong===1){assisted=true;renderQuiz('Yanlış yanıt. '+q.hint,'hint')}else{renderQuiz('İkinci yanıt da yanlış. Bu hamle uygulanmadı. Çözüm: '+q.solution,'solution')} }
-  function applyCorrect(){active.resolved=true;let gain=rewards[active.level];if(assisted)gain=Math.max(1,Math.round(gain*.75));gain=Math.min(gain,S.rival);S.rival-=gain;S.own+=gain;S.score+=gain;S.turn++;recordQuestion(assisted?'İpucuyla doğru':'İlk denemede doğru');S.log.unshift(`Doğru yanıt: ${gain} destek puanı rakipten sana geçti${assisted?' (ipucuyla, azaltılmış hamle gücü)':''}.`);const explanation=active.q.solution;if(S.rival===0){active=null;$('quizModal').classList.add('hidden');finishChapter(explanation);return}save();renderQuiz(`Doğru! ${explanation} ${gain} destek puanı rakipten sana geçti.`,'solution');$('quizBody').querySelectorAll('.answer').forEach(b=>b.disabled=true);$('quizBody').insertAdjacentHTML('beforeend','<div class="quiz-actions"><button id="continueBtn" class="primary">Devam et</button></div>');$('continueBtn').addEventListener('click',()=>{active=null;$('quizModal').classList.add('hidden');renderGame();notice(`Hamle tamamlandı. ${gain} destek puanı kazandın.`)}) }
+  function showReaction(win, amount, round, final = false) {
+    const modal = document.querySelector('.overlay:not(.hidden) .modal');
+    if (!modal) return;
+    const stage = document.createElement('div');
+    stage.className = 'reaction ' + (win ? 'win' : 'miss');
+    stage.setAttribute('role','status');
+    stage.style.backgroundImage = 'linear-gradient(#29183222,#29183266),url("' + scenery[Math.floor(round/4)] + '")';
+    const lines = ['Çaylar benden, hesap senden!', 'Bahçem çiçek açtı!', 'Rüzgâr senden yana!', 'Tam üstüne oturdu!', 'Hasadın bereketli çıktı!', 'Tahtaya bir yıldız koydum!', 'Milim şaşmadın!', 'Kooperatif seni alkışlıyor!', 'Meydanın nabzı yükseldi!', 'Oyların hamur gibi kabardı!', 'Bal gibi cevap!', 'Son sandığa kadar yarışalım!'];
+    const replies = ['Bu tur benim! Rövanşa var mısın?', 'Biraz öne geçtim!', 'Sandık daha kapanmadı!', 'Sıra sende, meydan hazır!'];
+    const line = final ? (win ? 'Tebrikler, meydan senin!' : 'Yine beklerim, adayım!')
+      : win ? lines[round] : replies[(round + wrong + S.turn) % replies.length];
+    stage.innerHTML = `<div class="actor left"></div><div class="exchange"><strong>${win?'+':'−'}${amount} destek</strong><p><b>${esc(rivals[round][0])}</b>${esc(line)}</p></div><div class="actor right"></div>`;
+    const player = $('playerFighter').cloneNode();
+    player.removeAttribute('id');
+    const rival = $('rivalFighter').parentElement.cloneNode(true);
+    rival.firstElementChild.removeAttribute('id');
+    stage.querySelector('.left').append(player);
+    stage.querySelector('.right').append(rival);
+    if (win && !P.reduceMotion) {
+      for (let i=0; i<(final ? 32 : 14); i++) {
+        const chip = document.createElement('i');
+        chip.style.left = (i*37 % 99)+'%';
+        chip.style.animationDelay = (i%7)*.09+'s';
+        stage.append(chip);
+      }
+    }
+    if (modal.closest('#quizModal')) $('quizBody').prepend(stage);
+    else modal.prepend(stage);
+    modal.scrollTop = 0;
+  }
+
+  function answer(i){if(!active||active.resolved||wrong>=2)return;const q=active.q;if(active.choices[i]===q.answer){applyCorrect();return}wrong++;const penalty=Math.min(5,S.own);S.own-=penalty;S.rival+=penalty;if(wrong===2||S.own===0){active.resolved=true;recordQuestion('Tekrar et')}S.log.unshift(`Yanlış yanıt: ${penalty} destek puanı rakibe geçti. Hamle yapılmadı.`);save();renderGame();if(S.own===0){$('quizModal').classList.add('hidden');active=null;disqualify();showReaction(false,penalty,S.round,true);return}if(wrong===1){assisted=true;renderQuiz('Yanlış yanıt. '+q.hint,'hint')}else{renderQuiz('İkinci yanıt da yanlış. Bu hamle uygulanmadı. Çözüm: '+q.solution,'solution')}showReaction(false,penalty,S.round) }
+  function applyCorrect(){active.resolved=true;let gain=rewards[active.level];if(assisted)gain=Math.max(1,Math.round(gain*.75));gain=Math.min(gain,S.rival);S.rival-=gain;S.own+=gain;S.score+=gain;S.turn++;recordQuestion(assisted?'İpucuyla doğru':'İlk denemede doğru');S.log.unshift(`Doğru yanıt: ${gain} destek puanı rakipten sana geçti${assisted?' (ipucuyla, azaltılmış hamle gücü)':''}.`);const explanation=active.q.solution;if(S.rival===0){active=null;$('quizModal').classList.add('hidden');const finished=S.round;finishChapter(explanation);showReaction(true,gain,finished,true);return}save();renderQuiz(`Doğru! ${explanation} ${gain} destek puanı rakipten sana geçti.`,'solution');showReaction(true,gain,S.round);$('quizBody').querySelectorAll('.answer').forEach(b=>b.disabled=true);$('quizBody').insertAdjacentHTML('beforeend','<div class="quiz-actions"><button id="continueBtn" class="primary">Devam et</button></div>');$('continueBtn').addEventListener('click',()=>{active=null;$('quizModal').classList.add('hidden');renderGame();notice(`Hamle tamamlandı. ${gain} destek puanı kazandın.`)}) }
   function disqualify(){S.lost=true;save();showOverlay(`<div class="label">ADAYLIK ONAYLANMADI</div><h2>Destek puanın sıfıra indi.</h2><p>Bu mahallede seçime giremedin. İstersen aynı bölümü yeniden deneyebilirsin. Soru defterin ve önceki mahallelerin korunur.</p><button id="retryChapter" class="primary">Mahalle kampanyasını yeniden dene</button> <button data-overlay-screen="map">Haritayı gör</button>`);$('retryChapter').onclick=()=>{S.lost=false;S.own=50;S.rival=50;S.turn=0;S.log.unshift('Mahalle kampanyası yeniden başladı.');save();$('dynamicOverlay').classList.add('hidden');screen('game')};wireOverlayNav()}
   function finishChapter(solution = '') {
     const finished = S.round;
