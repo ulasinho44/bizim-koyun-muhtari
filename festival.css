@@ -1,0 +1,116 @@
+:root{--ink:#213940;--muted:#58696c;--red:#ac2935;--line:#dac7a3;--paper:#fffbef;--jade:#103e43;--gold:#ffda87;--soft:#fff1d9}
+body{background:#f2e7d2 radial-gradient(#794f2310 .8px,transparent 1px) 0 0/6px 6px}
+.app{max-width:1490px;padding:0 clamp(12px,3vw,52px) 32px}
+.top{padding:12px 0;min-height:74px}
+.brand{line-height:1.17;color:var(--jade);letter-spacing:-.03em;font-size:16px}
+.brand small{margin-top:4px;font-size:9px}
+.ballot-mark{border-radius:50%;outline:1px solid #b28351;outline-offset:3px;margin:0 5px}
+.nav{gap:4px}
+.nav button{border:1px solid transparent;background:transparent;color:var(--jade);font-size:13px}
+.nav .active,.nav button:hover:not(:disabled){background:var(--jade);color:#fff6df;border-color:#163135}
+.nav #medals{background:#f6d598;color:#563714}
+.nav .danger{color:#9b2631;border-color:#ba9382}
+.campaign-desk{position:relative;display:block;isolation:isolate;min-height:clamp(620px,79vh,815px);border-radius:23px;background:#1c4745;border:3px solid #ffefc9;box-shadow:0 0 0 1px #ae8151,0 18px 40px #563b2229;padding:clamp(20px,3vw,52px);overflow:hidden}
+.campaign-poster{position:absolute;inset:0;min-height:0;background:none;isolation:auto;pointer-events:none}
+.poster-village{inset:0;width:100%;height:100%;object-position:55% 55%;mask-image:none;z-index:-3}
+.campaign-poster:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0d2526ba,transparent 60%),linear-gradient(0deg,#1c212c5e,transparent 27%)}
+.poster-type{position:static;padding:0;color:#fff5d4}
+.poster-type small{position:absolute;top:5%;left:5%;font:800 11px system-ui;letter-spacing:.23em;color:#ffe4a0;text-shadow:0 2px 3px #341d10}
+.poster-type h1{position:absolute;left:4.4%;top:9%;margin:0;transform:rotate(-3deg);font:900 clamp(52px,5.8vw,89px)/.83 Georgia;letter-spacing:-.065em;text-shadow:0 4px #51201c,0 9px 18px #2215169e;-webkit-text-stroke:1px #fff2ca}
+.poster-type em{font-size:1.17em;color:#ffca66;-webkit-text-stroke:1px #fed185}
+#posterCandidate{width:37%;right:13%;bottom:7%;height:63%;filter:drop-shadow(2px 10px 7px #20131caf);animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{translate:0 -5px}}
+.poster-sign{bottom:4%;right:12%;left:auto;max-width:40%;min-width:29%;transform:rotate(-2deg);text-align:center;background:#194747;border:2px solid #ffe2a0;border-radius:6px;color:white;box-shadow:0 5px #0c2727,0 10px 17px #20131270}
+.poster-sign small{color:#fdd898}.poster-sign strong{font-size:clamp(19px,2.1vw,33px)}
+.candidate-file{margin-top:clamp(172px,13.8vw,218px);position:relative;width:min(438px,45%);border-radius:12px;background:#fff8e7;padding:22px 26px;outline:1px solid #d2b989;outline-offset:-7px;box-shadow:0 9px 26px #15151463}
+.candidate-file h2{color:var(--jade);font-size:28px;margin:0 0 6px}
+.candidate-file p{font-size:14px;margin-bottom:12px}
+.candidate-file label,.candidate-file legend{color:#34504e;font-size:13px}
+.candidate-file input{background:#fffefa;border-color:#c4b498;margin-bottom:8px}
+.portrait-options button{border-color:#dbc6a6;background:#fffdf7}
+.portrait-options .selected{border:2px solid var(--jade);background:#e2eee7}
+.primary{background:linear-gradient(#c94241,#aa2730);box-shadow:0 4px #711b28;color:#fff}
+.candidate-file .primary{font-size:16px;min-height:46px;margin:14px 0 13px}
+.candidate-file .primary:after{content:" →";padding-left:6px}
+.candidate-file details{border:0;padding:0;text-align:center}
+.desk-links{margin-top:18px;gap:18px}
+.desk-links button{background:#fff9e9;border-radius:14px;padding:12px 18px;box-shadow:0 3px #dbc9a7}
+.map-preview,.book-preview{width:65px;height:45px;transform:rotate(-4deg);border:2px solid #fff;box-shadow:0 2px 6px #4f302f36}
+.book-preview{background:var(--jade);border-left:6px double #d9b373}
+.screen-head h1,.panel h2,.modal h2{font-family:Georgia,serif;color:var(--jade)}
+.screen-head h1{letter-spacing:-.04em}
+.score-pill{background:var(--jade);border:2px solid #b68b51;color:#fff3cd;padding:10px 18px}
+.score-pill b{font-size:18px;color:var(--gold)}
+#route{display:flex;gap:4px;margin:7px 0}
+#route span{width:14px;height:6px;background:#c9b796;border-radius:5px}
+#route span:nth-child(4n){margin-right:4px}
+#route .now{background:#be3542;width:28px}#route .passed{background:#29796a}
+.game-grid{grid-template-columns:minmax(0,1.95fr) minmax(335px,.95fr);gap:19px}
+.arena{height:clamp(485px,45vw,655px);border:4px solid #183f42;outline:2px solid #cba05e;box-shadow:0 9px 24px #35271944}
+.arena .arena-bg{filter:brightness(1);object-position:center 54%}
+.arena-top{top:14px;left:14px;right:14px}
+.arena .health,.arena .health:last-child{width:44%;background:#103437ee;color:#fff6db;border:1px solid #efcb84;border-radius:10px;padding:10px 14px;box-shadow:0 5px 12px #32152560}
+.health b{font:700 clamp(15px,1.45vw,21px) Georgia;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arena .health .side-label{color:var(--gold);letter-spacing:.17em}
+.arena .track{background:#071c20;border:1px solid #091f20;height:12px}
+.health .fill.player{background:linear-gradient(#ff9788,#ef4f4e)}
+.arena .health .fill.rival{background:linear-gradient(#98e8dc,#38b5ab)}
+.versus{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;background:#ae2d34;color:#fff3c7;border:3px double #ffe3ad;box-shadow:0 2px 10px #32151d70;width:clamp(32px,4vw,57px);aspect-ratio:1;display:grid;place-items:center;font:italic 900 clamp(15px,2vw,28px) Georgia;transform:rotate(-9deg)}
+.arena-caption{bottom:0;left:0;right:0;text-align:center;padding:18px 0 9px;letter-spacing:.15em;background:linear-gradient(transparent,#101f20ba)}
+.arena .duel-art{bottom:7%}
+.arena .duel-rival{width:min(33%,265px);right:6%}
+.battle-column{gap:14px}.panel,.region,.modal{border-radius:16px;border:1px solid #cbb48e;box-shadow:0 4px 0 #dfcaab,0 8px 14px #56351c0c}
+.battle-column .panel:first-child{background:var(--jade);color:#fef2d4;border-color:#c9aa6e;padding:18px}
+.rival-card{margin-top:7px}.rival-card h2{color:#fff5da;font:700 24px Georgia}
+.battle-column .panel:first-child .label,.rival-card .muted{color:var(--gold)}
+.portrait{border-radius:50%;background:#ffdf95;border:2px solid #fce4b8}
+.statement{font:italic 16px/1.32 Georgia;color:#fffbef;margin-top:12px}
+.battle-column .panel:nth-child(2)>h2{font-size:23px}
+.difficulty-list{gap:10px}.difficulty-choice{grid-template-columns:48px 1fr auto;min-height:64px;border:1px solid #d7bd94;box-shadow:0 3px #e1cda5;background:#fffdf5}
+.difficulty-choice:hover:not(:disabled){background:#fff0c8;border-color:#a77846;transform:translateY(-2px)}
+.difficulty-choice:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.difficulty-icon{width:46px;height:39px;border-radius:9px;background:#206955;color:#ffdb87;font:900 12px system-ui;border:none}
+[data-level=medium] .difficulty-icon{background:#306189}
+[data-level=hard] .difficulty-icon{background:#a82d42}
+.difficulty-reward{color:#914332;font:800 13px system-ui}.difficulty-reward:before{content:"+"}
+.battle-column .panel>p.muted{font-size:12px;line-height:1.4;margin:13px 0 0}
+.log{max-height:106px}.log-item{background:#fffcf2;border-width:0 0 0 3px;border-color:#c59852}
+.region-cover{height:clamp(200px,20vw,295px)}.region-cover h2{font-size:27px}.region-cover>div{padding:5px}
+.candidate:disabled{opacity:.82;background:#f9f2e3}.candidate.current:not(:disabled){background:var(--jade);color:#fff3d7;border-color:#ce9e56}
+.candidate.current:not(:disabled) :is(small,.candidate-num,b){color:#ffdd90}
+.district-stamp{background:#edd8b0;color:#644728}
+.overlay{background:#092329ab;backdrop-filter:blur(7px)}
+.modal{background:#fff9e9;padding:clamp(18px,3vw,30px);border:3px solid #d7b478;box-shadow:0 15px 70px #0a202980}
+.modal .screen-head{margin-top:0;border-bottom:1px solid #d5c19d;padding-bottom:12px}
+.answer{border-color:#dac5a0;box-shadow:0 3px #e7d8b9}.answer:before{background:#174648;color:#fff1cd}.answer-grid{gap:12px}
+#hintBtn{background:#ffe6a8;color:#604421}
+#book>.panel{padding:24px;border-left:10px solid var(--jade);background:repeating-linear-gradient(#fffaeb 0 31px,#e9e5cd 31px 32px)}
+.book-entry{background:#fffdf6}
+@media(max-width:980px){.top{flex-wrap:wrap}.nav{justify-content:flex-start}.game-grid{grid-template-columns:1fr}.battle-column .panel:nth-child(2){order:-1}.arena{height:clamp(340px,60vw,540px)}.candidate-file{width:48%}.campaign-desk{padding:22px}.candidate-file{padding:20px}.portrait-options button{font-size:12px}.arena .duel-rival{max-width:215px}}
+@media(max-width:740px){.campaign-desk{padding:0;min-height:0}.campaign-poster{position:relative;height:clamp(285px,67vw,420px);background:transparent}.poster-type h1{top:16%;left:5%;font-size:clamp(34px,8.8vw,61px);max-width:65%}.poster-type small{font-size:9px}.poster-village{object-position:54% 55%}#posterCandidate{height:70%;width:38%;right:4%;bottom:8%}.poster-sign{left:4%;right:auto;max-width:52%;padding:6px 10px}.poster-sign small{font-size:9px}.candidate-file{margin:0;width:100%;border-radius:0;box-shadow:none}.candidate-file h2{font-size:24px}.desk-links{gap:8px}.desk-links button{padding:9px}.desk-links b{font-size:13px}.map-preview,.book-preview{display:none}.nav button{font-size:11px;min-height:32px;padding:5px 7px}.top{gap:10px}.arena .health,.arena .health:last-child{padding:7px;width:43%}.arena-top{inset:8px 6px auto}.arena .health b{font:700 13px system-ui}.arena .health small{font-size:10px}.arena{height:clamp(300px,82vw,435px)}.arena .duel-art{inset:62px 0 7%}.arena .duel-rival{max-width:155px}.arena-caption{font-size:9px}.score-pill{font-size:11px;padding:5px 8px}.screen-head{gap:5px}.screen-head h1{font-size:25px}.difficulty-choice{min-height:54px}.panel{padding:12px}.setting-row{flex-wrap:wrap}.setting-row input{max-width:100%}.regions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#posterCandidate{animation:none}}
+
+
+@media(max-width:540px){
+  .game-grid,.battle-column{grid-template-columns:minmax(0,1fr)}
+  #game>.screen-head{position:relative;display:block}
+  #game .score-pill{position:absolute;top:-6px;right:0;padding:3px 9px;font-size:10px}
+  #game .score-pill b{font-size:13px}
+  #game .screen-head h1{margin-top:9px}
+  .nav{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .nav #reset{grid-column:span 2}
+  .nav button{padding-inline:2px}
+  #posterCandidate{right:11%;height:61%}
+  .poster-type h1{max-width:70%}
+  .portrait-options button{padding-left:36px}
+  .portrait-options img{width:36px}
+}
+#game.active .duel-art{animation:arrival .64s cubic-bezier(.21,.84,.26,1)}
+#game.active .versus{animation:stamp .53s ease-out}
+@keyframes arrival{from{opacity:0;translate:0 25px}to{opacity:1;translate:0 0}}
+@keyframes stamp{from{scale:1.9;opacity:0}65%{scale:.87;opacity:1}to{scale:1}}
+#map.active .region,.modal{animation:enter-panel .26s ease-out both}
+#map.active .region:nth-child(2){animation-delay:.06s}
+#map.active .region:nth-child(3){animation-delay:.12s}
+@keyframes enter-panel{from{opacity:.3;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#game.active .duel-art,#game.active .versus,#map.active .region,.modal{animation:none}}
