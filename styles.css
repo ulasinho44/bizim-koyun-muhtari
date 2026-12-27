@@ -68,3 +68,25 @@
 @keyframes paper-drop{to{transform:translate(15px,225px) rotate(520deg)}}
 @media(max-width:520px){.exchange p{font-size:12px;padding:6px}.actor{height:110px}.exchange strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.reaction .actor,.exchange strong{animation:none}.reaction i{display:none}}
+
+.percent-board{display:flex;gap:16px;align-items:center;background:#fff6e5;border:1px solid #e0c8a9;border-radius:10px;padding:12px;font-size:13px}
+.percent-board>div{display:grid;grid-template-columns:repeat(10,1fr);flex:none;width:110px;gap:2px}
+.percent-board i{aspect-ratio:1;background:#e1d5bb;border-radius:1px}
+.percent-board .painted{background:#a8253d}.percent-board b{display:block;color:#a8253d;font:700 24px Georgia}
+.arena .arena-bg,.region-cover img{image-rendering:auto;object-fit:cover;object-position:center 55%}
+.arena{box-shadow:0 9px 24px #56253226;border:3px solid #fff7e6;outline:1px solid #ccab89;border-radius:18px}
+.arena .health{background:#fffaf0ed;border-radius:12px;box-shadow:0 4px 14px #311d2770}
+.arena .track{border-radius:8px;overflow:hidden}.arena .fill{transition:width .55s ease}
+.duel-art:before,.duel-art:after{content:'';position:absolute;bottom:-2%;left:9%;width:21%;height:6%;background:#31172177;filter:blur(5px);border-radius:50%;z-index:-1}
+.duel-art:after{left:auto;right:9%}
+.sunlight{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sunlight i{position:absolute;width:4px;height:4px;background:#ffedaa;border-radius:50%;box-shadow:0 0 9px 2px #ffcb62;animation:drift 8s infinite ease-in-out}
+[data-scene=night] .sunlight i{box-shadow:0 0 10px 4px #ffaf36}
+@keyframes drift{0%,100%{opacity:0;transform:translate(0,18px)}45%{opacity:.95}95%{transform:translate(44px,-90px);opacity:0}}
+.reduce-motion .sunlight{display:none}
+@media(prefers-reduced-motion:reduce){.sunlight{display:none}}
+.region-cover{height:195px}.region-cover img{transition:scale .65s ease}.region:hover .region-cover img{scale:1.06}
+.poster-village{height:68%;object-position:center 56%}.poster-sign{border-radius:4px}
+.map-preview{background-image:url('assets/town-1.webp')}
+.certificate:before{content:'';display:block;height:145px;margin:-16px -16px 18px;background:url('assets/town-3.webp') center 34%/cover}
+@media print{.certificate:before{display:none}}

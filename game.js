@@ -75,7 +75,7 @@
   }
   $('nameInput').addEventListener('input', updatePoster);
   function renderMenu(){ $('nameInput').value=S.name;updatePoster();$('fileTitle').textContent=S.won?'Mazbatan hazır.':S.name?'Kampanyan sürüyor.':'Meydana çık.';$('fileIntro').textContent=S.won?'Üç mahalledeki tüm düelloları tamamladın.':S.name?areas[Math.floor(S.round/4)].name+' · Sıradaki rakibin '+rivals[S.round][0]+'.':'Üç mahallede 12 rakip seni bekliyor. Matematik sorularını çöz, köylünün desteğini kazan.';$('homeProgress').textContent=S.done.length+' / 12 düello tamamlandı';document.querySelectorAll('[data-gender]').forEach(b=>b.classList.toggle('selected',b.dataset.gender===S.gender));$('startGame').textContent=S.won?'Mazbatayı gör':S.name?'Kampanyaya dön':'Kampanyaya başla';$('questionCount').textContent=QuestionBank.count; $('trophyCount').textContent=S.done.length; }
-  const scenery = ['assets/arena-pixel.png', 'assets/zeytinlik.webp', 'assets/sahil.webp'];
+  const scenery = [0,1,2,3].map(i => 'assets/town-'+i+'.webp');
   function districtSeal(region) {
     const count = S.done.filter(index => Math.floor(index / 4) === region).length;
     const seals = ['Meydan Terazisi', 'Zeytin Dalı', 'Liman Feneri'];
@@ -103,7 +103,7 @@
   const levelNames = {easy:'Kolay', medium:'Orta', hard:'Zor'};
   const rewards = {easy:8, medium:14, hard:20};
   function chapterTopic(i){return areas[Math.floor(i/4)].topic}
-  function renderGame(){if(S.won){certificate();return}const i=S.round,r=rivals[i],topic=chapterTopic(i);const backdrop=document.querySelector('.arena-bg');backdrop.setAttribute('src',scenery[Math.floor(i/4)]);backdrop.alt=areas[Math.floor(i/4)].name;$('roundLabel').textContent=`BÖLÜM ${String(i+1).padStart(2,'0')} · ${areas[Math.floor(i/4)].name.toLocaleUpperCase('tr-TR')}`;$('roundTitle').textContent=areas[Math.floor(i/4)].name;$('topicLabel').textContent=`${topic.code} · ${topic.title} — bu mahallede yalnızca bu konu sorulur`;$('score').textContent=S.score;$('playerDisplay').textContent=S.name||'Aday';$('ownDisplay').textContent=`${S.own} destek puanı`;$('ownBar').style.width=S.own+'%';$('rivalDisplay').textContent=r[0];$('rivalDisplayPct').textContent=`${S.rival} destek puanı`;$('rivalBar').style.width=S.rival+'%';$('rivalName').textContent=r[0];$('rivalBio').textContent=r[1];$('rivalQuote').textContent='“'+challenges[i]+'”';$('rivalPortrait').innerHTML=avatar(i);$('arenaCaption').textContent=`${areas[Math.floor(i/4)].name.toLocaleUpperCase('tr-TR')} · ADAYLAR KARŞI KARŞIYA`;$('battleLog').innerHTML=S.log.slice(0,5).map(v=>`<div class="log-item">${esc(v)}</div>`).join('')||'<p class="muted">İlk hamleni seç.</p>';document.querySelectorAll('[data-level]').forEach(b=>b.disabled=S.lost||S.won||S.rival===0);const pf=$('playerFighter');pf.classList.toggle('face-right',S.gender==='woman');pf.src=S.gender==='woman'?'assets/candidate-female.png':'assets/candidate-male.png';const rf=$('rivalFighter');rf.style.left='-'+((i%4)*100)+'%';rf.style.top='-'+(Math.floor(i/4)*100)+'%'}
+  function renderGame(){if(S.won){certificate();return}const i=S.round,r=rivals[i],topic=chapterTopic(i);const backdrop=document.querySelector('.arena-bg');backdrop.setAttribute('src',scenery[i === 11 ? 3 : Math.floor(i/4)]);backdrop.parentElement.dataset.scene = i===11 ? 'night' : 'day';backdrop.alt=areas[Math.floor(i/4)].name;$('roundLabel').textContent=`BÖLÜM ${String(i+1).padStart(2,'0')} · ${areas[Math.floor(i/4)].name.toLocaleUpperCase('tr-TR')}`;$('roundTitle').textContent=areas[Math.floor(i/4)].name;$('topicLabel').textContent=`${topic.code} · ${topic.title} — bu mahallede yalnızca bu konu sorulur`;$('score').textContent=S.score;$('playerDisplay').textContent=S.name||'Aday';$('ownDisplay').textContent=`${S.own} destek puanı`;$('ownBar').style.width=S.own+'%';$('rivalDisplay').textContent=r[0];$('rivalDisplayPct').textContent=`${S.rival} destek puanı`;$('rivalBar').style.width=S.rival+'%';$('rivalName').textContent=r[0];$('rivalBio').textContent=r[1];$('rivalQuote').textContent='“'+challenges[i]+'”';$('rivalPortrait').innerHTML=avatar(i);$('arenaCaption').textContent=`${areas[Math.floor(i/4)].name.toLocaleUpperCase('tr-TR')} · ADAYLAR KARŞI KARŞIYA`;$('battleLog').innerHTML=S.log.slice(0,5).map(v=>`<div class="log-item">${esc(v)}</div>`).join('')||'<p class="muted">İlk hamleni seç.</p>';document.querySelectorAll('[data-level]').forEach(b=>b.disabled=S.lost||S.won||S.rival===0);const pf=$('playerFighter');pf.classList.toggle('face-right',S.gender==='woman');pf.src=S.gender==='woman'?'assets/candidate-female.png':'assets/candidate-male.png';const rf=$('rivalFighter');rf.style.left='-'+((i%4)*100)+'%';rf.style.top='-'+(Math.floor(i/4)*100)+'%'}
   function avatar(i){return `<img src="assets/rival-atlas-v2.png" style="left:-${(i%4)*100}%;top:-${Math.floor(i/4)*100}%" alt="${esc(rivals[i][0])}">`}
   function start() {
     if (S.won) return certificate();
@@ -138,19 +138,24 @@
   function flagLabel([red, blue]) {
     return red + ' kırmızı, ' + blue + ' mavi bayrak';
   }
+  function percentBoard(percent) {
+    if (!percent) return '';
+    const squares = Array.from({length:100}, (_, i) => i < percent ? '<i class="painted"></i>' : '<i></i>');
+    return '<div class="percent-board"><div aria-hidden="true">'+squares.join('')+'</div><span><b>%'+percent+'</b>Renkli kareler destekleyenlerin payını gösteriyor. Tüm tablo 100 eş parçadan oluşuyor.</span></div>';
+  }
   function flagBoard(flags) {
     if (!flags) return '';
     const rows = flags.map(count => '<div>' + '<i></i>'.repeat(count) + '</div>');
     return '<figure class="flag-board" role="img" aria-label="'+flagLabel(flags)+'">'+rows.join('')+'</figure>';
   }
-  function renderQuiz(message='',kind=''){const q=active.q,unit=active.level;$('cancelQuiz').textContent=active.resolved?'Kapat':'Vazgeç';$('quizTag').textContent=`${chapterTopic(S.round).code} · ${unit==='easy'?'KOLAY':unit==='medium'?'ORTA':'ZOR'}`;$('quizBody').innerHTML=`${flagBoard(q.flags)}<div class="quiz-evidence" ${q.exhibit ? '' : 'hidden'}>${q.exhibit ? '<b>'+esc(q.exhibit.title)+'</b>'+q.exhibit.rows.map(row=>'<div>'+esc(row)+'</div>').join('') : ''}</div><p class="question">${esc(q.prompt)}</p><div class="answer-grid">${active.choices.map((v,i)=>`<button class="answer" data-letter="${'ABCD'[i]}" data-answer="${i}" ${wrong>=2?'disabled':''}>${esc(v)}</button>`).join('')}</div><div class="quiz-actions"><button id="hintBtn" ${active.resolved||assisted||wrong>0?'disabled':''}>Yol gösteren ipucu</button><span class="muted">Yanlış cevapta 5 destek puanı rakibe geçer.</span></div>${message?`<div class="${kind}">${esc(message)}</div>`:''}`;$('quizBody').querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>answer(Number(b.dataset.answer))));$('hintBtn').addEventListener('click',()=>{assisted=true;renderQuiz('İpucu: '+q.hint,'hint')}) }
+  function renderQuiz(message='',kind=''){const q=active.q,unit=active.level;$('cancelQuiz').textContent=active.resolved?'Kapat':'Vazgeç';$('quizTag').textContent=`${chapterTopic(S.round).code} · ${unit==='easy'?'KOLAY':unit==='medium'?'ORTA':'ZOR'}`;$('quizBody').innerHTML=`${percentBoard(q.grid)}${flagBoard(q.flags)}<div class="quiz-evidence" ${q.exhibit ? '' : 'hidden'}>${q.exhibit ? '<b>'+esc(q.exhibit.title)+'</b>'+q.exhibit.rows.map(row=>'<div>'+esc(row)+'</div>').join('') : ''}</div><p class="question">${esc(q.prompt)}</p><div class="answer-grid">${active.choices.map((v,i)=>`<button class="answer" data-letter="${'ABCD'[i]}" data-answer="${i}" ${wrong>=2?'disabled':''}>${esc(v)}</button>`).join('')}</div><div class="quiz-actions"><button id="hintBtn" ${active.resolved||assisted||wrong>0?'disabled':''}>Yol gösteren ipucu</button><span class="muted">Yanlış cevapta 5 destek puanı rakibe geçer.</span></div>${message?`<div class="${kind}">${esc(message)}</div>`:''}`;$('quizBody').querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>answer(Number(b.dataset.answer))));$('hintBtn').addEventListener('click',()=>{assisted=true;renderQuiz('İpucu: '+q.hint,'hint')}) }
   function showReaction(win, amount, round, final = false) {
     const modal = document.querySelector('.overlay:not(.hidden) .modal');
     if (!modal) return;
     const stage = document.createElement('div');
     stage.className = 'reaction ' + (win ? 'win' : 'miss');
     stage.setAttribute('role','status');
-    stage.style.backgroundImage = 'linear-gradient(#29183222,#29183266),url("' + scenery[Math.floor(round/4)] + '")';
+    stage.style.backgroundImage = 'linear-gradient(#29183222,#29183266),url("' + scenery[round === 11 ? 3 : Math.floor(round/4)] + '")';
     const lines = ['Çaylar benden, hesap senden!', 'Bahçem çiçek açtı!', 'Rüzgâr senden yana!', 'Tam üstüne oturdu!', 'Hasadın bereketli çıktı!', 'Tahtaya bir yıldız koydum!', 'Milim şaşmadın!', 'Kooperatif seni alkışlıyor!', 'Meydanın nabzı yükseldi!', 'Oyların hamur gibi kabardı!', 'Bal gibi cevap!', 'Son sandığa kadar yarışalım!'];
     const replies = ['Bu tur benim! Rövanşa var mısın?', 'Biraz öne geçtim!', 'Sandık daha kapanmadı!', 'Sıra sende, meydan hazır!'];
     const line = final ? (win ? 'Tebrikler, meydan senin!' : 'Yine beklerim, adayım!')
@@ -207,5 +212,17 @@
   function musicToggle(){const a=$('bgMusic');if(a.paused){a.play().then(()=>{$('musicBtn').textContent='♫ Müzik: Açık'}).catch(()=>notice('Müzik dosyası açılamadı; oyuna devam edebilirsin.'))}else{a.pause();$('musicBtn').textContent='♫ Müzik'}}function startMusic(){const a=$('bgMusic');a.volume=P.volume;a.play().then(()=>{$('musicBtn').textContent='♫ Müzik: Açık'}).catch(()=>{})}
   $('startGame').onclick=start;document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>screen(b.dataset.screen)));document.querySelectorAll('[data-gender]').forEach(b=>b.onclick=()=>{S.gender=b.dataset.gender;updatePoster();document.querySelectorAll('[data-gender]').forEach(x=>x.classList.toggle('selected',x===b));save()});$('regions').addEventListener('click',e=>{const b=e.target.closest('[data-candidate]');if(!b||b.disabled)return;const i=Number(b.dataset.candidate);if(i!==S.round||S.done.includes(i))return;if(!S.name){screen('menu');$('nameInput').focus();return}resumeChapter()});document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>selectLevel(b.dataset.level));function cancelQuiz(){if(!active)return;const resolved=active.resolved;if(wrong&&!resolved){recordQuestion('Yarım kaldı');save()}$('quizModal').classList.add('hidden');active=null;if(resolved){resumeChapter();return}notice(wrong?'Soru iptal edildi. Önceki yanlış yanıtların puan etkisi geri alınmadı.':'Soru iptal edildi; puan değişmedi.')}$('cancelQuiz').onclick=cancelQuiz;$('settings').onclick=()=>$('settingsModal').classList.remove('hidden');$('closeSettings').onclick=()=>$('settingsModal').classList.add('hidden');$('settingsModal').onclick=e=>{if(e.target===$('settingsModal'))$('settingsModal').classList.add('hidden')};$('settingsVolume').oninput=e=>{P.volume=Number(e.target.value)/100;$('bgMusic').volume=P.volume;$('volumeValue').textContent=e.target.value+'%';savePrefs()};$('largeText').onchange=e=>{P.largeText=e.target.checked;applyPrefs();savePrefs()};$('reduceMotion').onchange=e=>{P.reduceMotion=e.target.checked;applyPrefs();savePrefs()};$('musicBtn').onclick=musicToggle;$('medals').onclick=()=>{screen('map');notice(`${S.done.length} / 12 bölüm tamamlandı.`)};$('reset').onclick=reset;$('resetFromSettings').onclick=reset;$('quizModal').onclick=e=>{if(e.target===$('quizModal'))cancelQuiz()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsModal').classList.add('hidden');if(!$('quizModal').classList.contains('hidden'))cancelQuiz()}});
   $('reviewOnly').onchange=renderBook;
+  const dust = document.createElement('div');
+  dust.className = 'sunlight';
+  dust.setAttribute('aria-hidden','true');
+  for (let i=0; i<24; i++) {
+    const mote = document.createElement('i');
+    mote.style.left = (i*37%100)+'%';
+    mote.style.top = (20+i*17%73)+'%';
+    mote.style.animationDelay = -(i*0.73)+'s';
+    mote.style.animationDuration = (5+i%6)+'s';
+    dust.append(mote);
+  }
+  document.querySelector('.arena').append(dust);
   load();renderMenu();renderMap();renderBook();if(S.won)certificate();else if(S.name)resumeChapter();
 })();

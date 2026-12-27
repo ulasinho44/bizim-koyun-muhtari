@@ -432,6 +432,51 @@
       });
     }
   }
+  // Give the measurements their own card, keeping the task short.
+  function prepareQuestion(q) {
+    const values = q.prompt.match(/\d+/g)?.map(Number) || [];
+    if (q.topic === 'proportionality' && q.family === 'temel') {
+      const [a,b,c,d,e,f,g,h] = values;
+      if (q.level === 'easy') {
+        const item = q.id === 'OE01' ? 'fidan' : 'kasa';
+        q.exhibit = {title:'Bahçede sulama ve temizlik', rows:[a+' '+item+' → '+b+' L su',c+' '+item+' → '+d+' L su']};
+        q.prompt = 'Kullanılan su miktarı ile '+item+' sayısı doğru orantılı mı?';
+        q.hint = 'İki satırda da tek bir '+item+' için gereken suyu düşün.';
+      } else if (q.level === 'medium') {
+        q.exhibit = {title:'Atölyenin üretim kaydı',rows:[a+' saat → '+b+' sepet',c+' saat → '+d+' sepet',e+' saat → '+f+' sepet']};
+        q.prompt = 'Çalışma süresi ile örülen sepet sayısı doğru orantılı mı?';
+        q.hint = 'Bir saatte örülen sepet sayısı her satırda aynı mı?';
+      } else {
+        q.exhibit = {title:'Bir saatlik çalışma',rows:['A · '+a+' kişi '+b+' paket, '+c+' kişi '+d+' paket hazırlıyor.','B · '+e+' kişi '+f+' fidan, '+g+' kişi '+h+' fidan dikiyor.']};
+        q.prompt = 'Hangi ekipte kişi sayısı ile yapılan iş doğru orantılıdır?';
+        q.hint = 'Kişi sayısı iki katına çıkınca yapılan iş nasıl değişmiş?';
+        q.solution = 'A ekibinde paket sayısı '+b+' iken '+d+' olmuş. B ekibinde fidan sayısı '+f+' iken '+h+' olmuş. Kişi sayısı gibi iş miktarı da iki katına çıkmalı. Sonuç: '+q.answer+'.';
+      }
+    }
+    if (q.family === 'grafik') {
+      q.prompt = 'Bir salyangoz sabit hızla 2 saatte '+values[1]+' metre gidiyor. Aynı hızla 7 saatte kaç metre gider?';
+      q.hint = 'Bir saatte ne kadar yol aldığını düşün.';
+    }
+    if (q.family === 'model') {
+      q.prompt = '3 litre süt '+values[1]+' ₺ tutuyor. Litre fiyatı değişmiyor. x litre süt kaç liradır?';
+      q.choices = q.choices.map(choice => choice.replaceAll('L','x'));
+      q.answer = q.answer.replaceAll('L','x');
+      q.hint = 'Önce bir litrenin fiyatını düşün. x, alınan litre sayısını gösteriyor.';
+    }
+    if (q.family === 'grafikkayma') {
+      q.prompt = 'Bir bisikletin sayacı yola çıkarken sıfırlanmamış. Sabit hızla giderken sayaç ilk saatin sonunda '+values[1]+' km, ikinci saatin sonunda '+values[3]+' km gösteriyor. Bisiklet 5 saatte kaç km yol alır?';
+      q.choices = q.choices.map(c=>c.replace(' m',' km'));
+      q.answer = q.answer.replace(' m',' km');
+      q.solution = 'Bir saatte '+(values[3]-values[1])+' km yol alır. Beş saatte '+q.answer+' gider.';
+      q.hint = 'İlk ve ikinci saat sonundaki sayaç değerlerini karşılaştır.';
+    }
+    if (q.topic === 'percent' && q.level === 'easy' && q.family === 'temel') {
+      q.grid = values[1];
+    }
+  }
+  for (const levels of Object.values(bank)) {
+    for (const pool of Object.values(levels)) pool.forEach(prepareQuestion);
+  }
   const names = { ratio: "Oran", proportionality: "Orantılı durumları yorumlama", percent: "Yüzde" };
   const codes = { ratio: "MAT.7.1.5", proportionality: "MAT.7.1.6", percent: "MAT.7.1.7" };
   window.QuestionBank = { byTopic: bank, names: names, codes: codes, count: Object.values(bank).reduce(function (sum, levels) { return sum + Object.values(levels).reduce(function (n, arr) { return n + arr.length; }, 0); }, 0) };
